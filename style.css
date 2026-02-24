@@ -1,0 +1,144 @@
+*{
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+body {
+	font-family: Arial, sans-serif;
+	background-color: #f4f4f4;
+}
+
+.header {
+	background-color: pink;
+	padding: 20px;
+	text-align: center;
+}
+
+.menu{
+	list-style: none;
+	display:flex;
+	justify-content: center;
+	gap: 20px;
+	margin-top: 10px;
+}
+
+.menu a {
+	color: black;
+	text-decoration: none;
+	font-weight: bold;
+}
+
+.container{
+	max-width: 1200px;
+	margin: 30px auto;
+	padding: 20px;
+}
+
+.produtos{
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 20px;
+}
+
+.product-card{
+	background-color: #ffe6f0;
+	padding: 20px;
+	border-radius: 10px;
+	text-align: center;
+	box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.product-card img{
+	width: 100%;
+	height: 250px;        /* altura padrão para todas */
+	object-fit: contain;  /* mantém proporção sem cortar */
+	margin-top: 15px;
+}
+
+.price {
+	display: block;
+	margin: 10px 0;
+	font-size: 18px;
+	color: #27ae60;
+	font-weight: bold;
+}
+
+button{
+	padding: 10px 15px;
+	border: none;
+	background-color: #d63384;
+	color: white;
+	cursor: pointer;
+	border-radius: 5px;
+	margin-top: 5px;
+}
+
+button:hover{
+	background-color: #ad2167;
+}
+
+.cart {
+	margin-top: 40px;
+	background-color: #ffe6f0;
+	padding: 25px;
+	border-radius: 10px;
+	text-align: center;
+}
+
+.cart ul{
+	list-style: none;
+	margin: 20px 0;
+}
+
+.cart li{
+	padding: 8px;
+	border-bottom: 1px solid #ddd;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+}
+
+.rodape{
+	background-color: pink;
+	text-align: center;
+	padding: 25px;
+	margin-top: 40px;
+}
+
+.footer-contatos{
+	list-style: none;
+	display:flex;
+	justify-content: center;
+	gap: 20px;
+	margin-top: 10px;
+}
+
+.footer-contatos img{
+	width: 30px;       /* tamanho proporcional */
+	height: 30px;
+	object-fit: contain;
+	transition: 0.3s;
+}
+
+.footer-contatos img:hover{
+	transform: scale(1.1);
+}
+
+@media(max-width:900px){
+	.produtos{
+		grid-template-columns: repeat(2, 1fr);
+	}
+}
+
+@media(max-width:600px){
+	.produtos{
+		grid-template-columns:1fr;
+	}
+	.menu{
+		flex-direction: column;
+	}
+}

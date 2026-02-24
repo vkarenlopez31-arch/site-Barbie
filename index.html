@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Mundo da Barbie</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+	<h1>Mundo da Barbie</h1>
+	<nav>
+		<ul class="menu">
+			<li><a href="#">Início</a></li>
+			<li><a href="#produtos-topo">Produtos</a></li>
+			<li><a href="#carrinho">Carrinho</a></li>
+			<li><a href="#contatos-topo">Contato</a></li>
+		</ul>
+	</nav>
+</header>
+
+<main class="container">
+
+<section class="produtos" id="produtos-topo">
+
+	<article class="product-card">
+		<h2>Barbie Sereia</h2>
+		<p>A cauda dela brilha e ela canta</p>
+		<span class="price">R$ 179.90</span>
+		<button onclick="addToCart('Barbie Sereia', 179.90)">Comprar</button>
+		<img src="foto1.jfif" alt="Barbie Sereia">
+	</article>
+
+	<article class="product-card">
+		<h2>Barbie O Filme</h2>
+		<p>Cópia igual à Barbie do filme</p>
+		<span class="price">R$ 150.90</span>
+		<button onclick="addToCart('Barbie O Filme', 150.90)">Comprar</button>
+		<img src="foto2.jfif" alt="Barbie Filme">
+	</article>
+
+	<article class="product-card">
+		<h2>Barbie Festa do Pijama</h2>
+		<p>5 Barbies de pijama</p>
+		<span class="price">R$ 100.99</span>
+		<button onclick="addToCart('Barbie Festa do Pijama', 100.99)">Comprar</button>
+		<img src="foto3.jfif" alt="Barbie Pijama">
+	</article>
+
+</section>
+
+<section id="carrinho" class="cart">
+	<h2>Carrinho de Compras</h2>
+	<ul id="cart-items"></ul>
+	<p><strong>Total: R$ <span id="total">0.00</span></strong></p>
+	<button onclick="clearCart()">Limpar Carrinho</button>
+</section>
+
+</main>
+
+<footer class="rodape">
+	<p id="contatos-topo">Nossas redes sociais</p>
+	<ul class="footer-contatos">
+		<li><a href="https://pt-br.facebook.com/" target="_blank"><img src="face.png"></a></li>
+		<li><a href="https://www.youtube.com/" target="_blank"><img src="youtube.png"></a></li>
+		<li><a href="https://www.instagram.com/" target="_blank"><img src="instagram.png"></a></li>
+	</ul>
+	<p>&copy; 2026 - Mundo da Barbie</p>
+</footer>
+
+<script>
+	let cart = [];
+	let total = 0;
+
+	function addToCart(product, price) {
+		cart.push({ product, price });
+		total += price;
+		updateCart();
+	}
+
+	function updateCart() {
+		const cartList = document.getElementById("cart-items");
+		cartList.innerHTML = "";
+
+		cart.forEach((item, index) => {
+			const li = document.createElement("li");
+			li.innerHTML = `
+				${item.product} - R$ ${item.price.toFixed(2)}
+				<button onclick="removeItem(${index})">X</button>
+			`;
+			cartList.appendChild(li);
+		});
+
+		document.getElementById("total").textContent = total.toFixed(2);
+	}
+
+	function removeItem(index) {
+		total -= cart[index].price;
+		cart.splice(index, 1);
+		updateCart();
+	}
+
+	function clearCart() {
+		cart = [];
+		total = 0;
+		updateCart();
+	}
+</script>
+
+</body>
+</html>
